@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>家計簿アプリ | ホーム</title>
+  <meta name="theme-color" content="#b86a2d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="家計簿">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell shell-wide">
+    <section class="panel hero-grid">
+      <section class="hero-copy">
+        <p class="eyebrow">Shared Household Book</p>
+        <h1>家族で共有できる家計簿アプリ</h1>
+        <p class="lead">
+          メールログインで家族メンバーをつなぎ、同じ家計簿をオンラインで管理します。
+        </p>
+      </section>
+
+      <section class="hero-stack">
+        <div id="auth-status" class="status-card">ログイン状態を確認しています...</div>
+
+        <section id="auth-panel" class="sub-panel" aria-labelledby="auth-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Account</p>
+              <h2 id="auth-title">ログイン / 新規登録</h2>
+            </div>
+          </div>
+
+          <form id="auth-form" class="stack-form">
+            <label class="field">
+              <span>ログインID</span>
+              <input id="login-id" name="loginId" type="text" inputmode="text" autocomplete="username" maxlength="24" required>
+            </label>
+
+            <label class="field">
+              <span>パスワード</span>
+              <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-button">ログイン</button>
+              <button id="signup-button" type="button" class="ghost-button">新規登録</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="family-panel" class="sub-panel" aria-labelledby="family-title" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Family</p>
+              <h2 id="family-title">家族グループ</h2>
+            </div>
+            <button id="logout-button" type="button" class="ghost-button ghost-button-compact">ログアウト</button>
+          </div>
+
+          <div id="family-status" class="status-card compact-status">家族情報を読み込んでいます...</div>
+
+          <div id="family-empty" class="split-grid">
+            <form id="create-family-form" class="sub-card stack-form">
+              <h3>家族を作成</h3>
+              <label class="field">
+                <span>家族名</span>
+                <input id="family-name" name="familyName" type="text" maxlength="40" required>
+              </label>
+              <button type="submit" class="primary-button">家族を作成</button>
+            </form>
+
+            <form id="join-family-form" class="sub-card stack-form">
+              <h3>家族に参加</h3>
+              <label class="field">
+                <span>招待コード</span>
+                <input id="invite-code" name="inviteCode" type="text" maxlength="12" autocomplete="off" required>
+              </label>
+              <button type="submit" class="primary-button">参加する</button>
+            </form>
+          </div>
+
+          <div id="family-ready" class="stack-group" hidden>
+            <div class="info-card">
+              <p class="info-label">参加中の家族</p>
+              <p id="family-name-value" class="info-value">-</p>
+              <p class="info-label">招待コード</p>
+              <p id="invite-code-value" class="info-value">-</p>
+            </div>
+
+            <form id="month-form" class="month-form">
+              <label class="field">
+                <span>年</span>
+                <select id="year" name="year" aria-label="年を選択">
+                  <option value="2026" selected>2026年</option>
+                  <option value="2027">2027年</option>
+                  <option value="2028">2028年</option>
+                  <option value="2029">2029年</option>
+                  <option value="2030">2030年</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>月</span>
+                <select id="month" name="month" aria-label="月を選択">
+                  <option value="1">1月</option>
+                  <option value="2">2月</option>
+                  <option value="3" selected>3月</option>
+                  <option value="4">4月</option>
+                  <option value="5">5月</option>
+                  <option value="6">6月</option>
+                  <option value="7">7月</option>
+                  <option value="8">8月</option>
+                  <option value="9">9月</option>
+                  <option value="10">10月</option>
+                  <option value="11">11月</option>
+                  <option value="12">12月</option>
+                </select>
+              </label>
+
+              <button type="submit" class="primary-button">家計簿リストへ進む</button>
+            </form>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="./supabase-client.js"></script>
+  <script src="./pwa.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

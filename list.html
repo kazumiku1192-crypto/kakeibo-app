@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>家計簿アプリ | 家計簿リスト</title>
+  <meta name="theme-color" content="#b86a2d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="家計簿">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Monthly Ledger</p>
+          <h1 id="page-title">家計簿リスト</h1>
+        </div>
+        <a class="secondary-link" href="./index.html">戻る</a>
+      </div>
+
+      <div id="status" class="status-card">データを取得しています...</div>
+
+      <section class="summary-grid" aria-label="月の合計">
+        <article class="summary-card">
+          <p class="summary-label">支出合計</p>
+          <p id="expense-total" class="summary-value amount-minus">¥0</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">収入合計</p>
+          <p id="income-total" class="summary-value amount-plus">¥0</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">収支</p>
+          <p id="net-total" class="summary-value">¥0</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">月末残高</p>
+          <p id="ending-balance" class="summary-value balance">¥0</p>
+        </article>
+      </section>
+
+      <section class="entry-panel" aria-labelledby="entry-title">
+        <div class="entry-head">
+          <div>
+            <p class="eyebrow">Add Entry</p>
+            <h2 id="entry-title">家計簿データを追加</h2>
+          </div>
+          <p id="entry-note" class="entry-note">オンライン保存後、下の一覧へすぐ反映されます。</p>
+        </div>
+
+        <form id="entry-form" class="entry-form">
+          <input id="entry-id" name="entryId" type="hidden">
+
+          <label class="field">
+            <span>日</span>
+            <input id="day" name="day" type="number" min="1" max="31" required>
+          </label>
+
+          <label class="field">
+            <span>使った金額</span>
+            <input id="expense" name="expense" type="number" min="0" step="1" value="0" required>
+          </label>
+
+          <label class="field">
+            <span>増えた金額</span>
+            <input id="income" name="income" type="number" min="0" step="1" value="0" required>
+          </label>
+
+          <label class="field field-wide">
+            <span>メモ</span>
+            <input id="memo" name="memo" type="text" maxlength="80" placeholder="例: 給料日、コンビニ、外食" required>
+          </label>
+
+          <div class="form-actions">
+            <button id="submit-button" type="submit" class="primary-button">データを追加</button>
+            <button id="cancel-edit" type="button" class="ghost-button" hidden>編集をキャンセル</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-section" aria-labelledby="list-title">
+        <div class="list-head">
+          <div>
+            <p class="eyebrow">Entries</p>
+            <h2 id="list-title">家計簿リスト</h2>
+          </div>
+          <p class="entry-note">家族の最新データを一覧で確認できます。</p>
+        </div>
+
+        <div id="ledger-list" class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>日</th>
+                <th>使った金額</th>
+                <th>増えた金額</th>
+                <th>残高</th>
+                <th>メモ</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./supabase-client.js"></script>
+  <script src="./pwa.js"></script>
+  <script src="./list.js"></script>
+</body>
+</html>
