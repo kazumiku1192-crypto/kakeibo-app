@@ -171,24 +171,15 @@ const joinFamily = async (inviteCode) => {
     throw new Error("ログインしてください。");
   }
 
-  const families = await request(
-    `/rest/v1/families?invite_code=eq.${inviteCode}&select=id,name,invite_code&limit=1`,
-    { method: "GET" }
-  );
-
-  if (!families.length) {
-    throw new Error("招待コードが見つかりません。");
-  }
-
-  await request("/rest/v1/family_members", {
+  const family = await request("/rest/v1/rpc/join_family_by_invite", {
     method: "POST",
     headers: {
-      Prefer: "resolution=ignore-duplicates,return=representation"
+      Prefer: "return=representation"
     },
-    body: JSON.stringify([{ family_id: families[0].id, user_id: user.id, role: "member" }])
+    body: JSON.stringify({ input_invite_code: inviteCode })
   });
 
-  return families[0];
+  return Array.isArray(family) ? family[0] : family;
 };
 
 const getWeekday = (year, month, day) => {

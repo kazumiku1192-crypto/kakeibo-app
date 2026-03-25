@@ -121,3 +121,35 @@ using (
       and family_members.user_id = auth.uid()
   )
 );
+
+create or replace function public.join_family_by_invite(input_invite_code text)
+returns setof public.families
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  target_family public.families;
+begin
+  select *
+  into target_family
+  from public.families
+  where invite_code = upper(trim(input_invite_code))
+  limit 1;
+
+  if target_family.id is null then
+    raise exception '招待コードが見つかりません。';
+  end if;
+
+  insert into public.family_members (family_id, user_id, role)
+  values (target_family.id, auth.uid(), 'member')
+  on conflict (family_id, user_id) do nothing;
+
+  return query
+  select *
+  from public.families
+  where id = target_family.id;
+end;
+$$;
+
+grant execute on function public.join_family_by_invite(text) to authenticated;
